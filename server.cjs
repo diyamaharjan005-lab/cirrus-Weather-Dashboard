@@ -103,4 +103,4 @@ http.createServer(async (req,res) => {
     console.error('Weather request failed:',error.message);
     send(res,502,{error:'Weather service is temporarily unavailable. Please try again.'});
   }
-}).listen(port,'127.0.0.1',()=>console.log('Weather dashboard at http://127.0.0.1:'+port));
+}).listen(port,'0.0.0.0',()=>console.log('Weather dashboard at http://127.0.0.0:'+port));
