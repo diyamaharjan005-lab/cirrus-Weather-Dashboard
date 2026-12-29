@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3fa">
+  <title>Cirrus — Weather Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#overview" aria-label="Cirrus home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 20a6 6 0 0 1 1-12 8 8 0 0 1 15 4 4.5 4.5 0 0 1 0 9H8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 25h12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+        <span>Cirrus <small>Weather</small></span>
+      </a>
+      <nav aria-label="Dashboard navigation"><a class="nav-active" href="#overview">Overview</a><a href="#forecast">Forecast</a></nav>
+      <div class="search-wrap">
+        <form id="search-form" class="search-box" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="city-search" type="search" placeholder="Search city..." aria-label="Search city" autocomplete="off" maxlength="80" aria-controls="search-results" aria-expanded="false">
+          <button type="submit" aria-label="Search">↵</button>
+        </form>
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="locate" class="icon-button" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+    </div>
+  </header>
+  <main id="overview" class="shell">
+    <div class="page-heading">
+      <div><div class="eyebrow"><span class="live-dot"></span> WEATHER INTELLIGENCE</div><h1>Weather overview</h1><p id="heading-date">Your local weather at a glance.</p></div>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit"><button id="unit-c" class="selected" aria-pressed="true">°C</button><button id="unit-f" aria-pressed="false">°F</button></div>
+    </div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="overview-grid">
+      <section class="current-card" id="current-card" aria-label="Current weather" data-kind="clear">
+        <svg class="scene" viewBox="0 0 420 350" aria-hidden="true">
+          <defs>
+            <radialGradient id="sun-fill" cx=".32" cy=".26" r=".8"><stop stop-color="#fffce4"/><stop offset=".35" stop-color="#ffe9a0"/><stop offset=".78" stop-color="#ffc15b"/><stop offset="1" stop-color="#f69a3d"/></radialGradient>
+            <radialGradient id="sun-glow"><stop stop-color="#fff0a9" stop-opacity=".72"/><stop offset="1" stop-color="#ffdf85" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cloud-fill" x1=".3" y1="0" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#f4fbff"/><stop offset=".7" stop-color="#c8e1f4"/><stop offset="1" stop-color="#90b9d9"/></linearGradient>
+            <linearGradient id="hill-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ad7fa"/><stop offset="1" stop-color="#4b9cdb"/></linearGradient>
+            <linearGradient id="hill-b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78c0f1"/><stop offset="1" stop-color="#247ac0"/></linearGradient>
+            <filter id="cloud-shadow" x="-30%" y="-40%" width="160%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <g class="scene-sun"><circle cx="275" cy="103" r="100" fill="url(#sun-glow)"/><circle cx="275" cy="103" r="47" fill="url(#sun-fill)"/><circle cx="275" cy="103" r="53" fill="none" stroke="#fff3bd" stroke-opacity=".45" stroke-width="2"/></g>
+          <g class="scene-cloud">
+            <path d="M115 217C90 217 79 199 84 180C87 165 101 156 116 156C121 124 145 108 172 112C197 114 211 131 217 151C245 144 269 162 271 186C273 207 255 221 231 221Z" fill="#316a9e" opacity=".3" filter="url(#cloud-shadow)" transform="translate(0 12)"/>
+            <path d="M115 217C90 217 79 199 84 180C87 165 101 156 116 156C121 124 145 108 172 112C197 114 211 131 217 151C245 144 269 162 271 186C273 207 255 221 231 221Z" fill="url(#cloud-fill)"/>
+            <path d="M120 157c5-25 25-40 48-40" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+            <path d="M238 248c-15 0-23-10-21-22 2-11 12-18 23-18 4-19 20-30 38-27 15 2 25 11 30 25 20-4 36 8 38 24 2 14-11 20-27 20Z" fill="url(#cloud-fill)"/>
+          </g>
+          <g class="scene-rain" stroke="#cceeff" stroke-width="4" stroke-linecap="round"><path d="m127 228-6 13m35-10-6 13m35-16-6 13m35-9-6 13m51 15-5 11m37-13-5 11"/></g>
+          <g class="scene-snow" fill="#eaf8ff"><circle cx="127" cy="235" r="4"/><circle cx="156" cy="246" r="4"/><circle cx="188" cy="234" r="4"/><circle cx="222" cy="244" r="4"/><circle cx="263" cy="263" r="4"/><circle cx="299" cy="263" r="4"/></g>
+          <path d="M0 302Q86 267 163 292T313 277Q366 261 420 268V350H0Z" fill="url(#hill-a)" opacity=".75"/>
+          <path d="M0 328Q85 286 178 314T334 300Q380 285 420 295V350H0Z" fill="url(#hill-b)" opacity=".65"/>
+          <path d="M0 339Q100 310 190 333T420 315" fill="none" stroke="#c1e7ff" stroke-opacity=".5"/>
+        </svg>
+        <div class="current-content">
+          <div class="card-label"><span class="label-dot"></span> CURRENT WEATHER</div>
+          <div class="temperature" id="current-temp">—°</div>
+          <h2 id="condition">Loading weather</h2>
+          <p id="feels-like">Fetching latest conditions…</p>
+          <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="location-name">London, United Kingdom</span></div>
+        </div>
+      </section>
+      <section class="hourly-card panel" aria-labelledby="hourly-title">
+        <div class="panel-heading"><div><div class="eyebrow muted-label">TEMPERATURE TREND</div><h2 id="hourly-title">Next 24 hours</h2></div><span class="panel-badge">Hourly</span></div>
+        <div id="chart" class="chart" aria-label="Hourly temperature chart"><div class="chart-placeholder">Loading forecast…</div></div>
+        <div id="hourly-list" class="hourly-list"></div>
+      </section>
+    </div>
+    <section id="forecast" class="forecast-section" aria-labelledby="forecast-title">
+      <div class="section-heading"><div><div class="eyebrow muted-label">LOOKING AHEAD</div><h2 id="forecast-title">7-day forecast</h2></div><span id="updated" class="updated">Updating…</span></div>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+    <section class="details-section" aria-labelledby="details-title">
+      <div class="section-heading"><div><div class="eyebrow muted-label">CONDITIONS</div><h2 id="details-title">Weather details</h2></div></div>
+      <div id="details-grid" class="details-grid"></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Cirrus Weather</span><span>Weather data by <a id="attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></footer>
+</body>
+</html>
